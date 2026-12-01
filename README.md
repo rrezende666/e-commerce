@@ -8,8 +8,8 @@ A loja publicada roda como **SPA estática na Vercel** e conversa direto com o
 dependência npm**.
 
 - **Repositório:** <https://github.com/zmove-digital/e-commerce>
-- **Loja (Vercel):** `https://SEU-PROJETO.vercel.app` (preencha após o deploy)
-- **Admin:** `https://SEU-PROJETO.vercel.app/#/admin`
+- **Loja (Vercel):** <https://kamilla-alpha.vercel.app>
+- **Admin:** <https://kamilla-alpha.vercel.app/#/admin>
 - **Apresentação:** [`apresentacao.html`](apresentacao.html)
 
 > Se as chaves do Supabase estiverem vazias, a loja abre em **modo demonstração**: catálogo

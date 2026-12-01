@@ -11,3 +11,5 @@ npm-debug.log*
 data/*.html
 
 .vercel
+.env.local
+.env*.local
