@@ -198,17 +198,20 @@ async function parseError(res) {
 }
 
 async function request(path, { method = 'GET', body, auth = false, prefer = '' } = {}) {
-  let token = SUPABASE_ANON_KEY;
+  // Publishable/anon keys vão no header `apikey`. O `Authorization` só é
+  // enviado quando existe uma sessão de usuário (JWT do Supabase Auth).
+  // Enviar a publishable key como Bearer quebra nas chaves novas (sb_publishable_).
+  let accessToken = null;
   if (auth) {
     const active = await getSession();
-    if (active?.access_token) token = active.access_token;
+    accessToken = active?.access_token || null;
   }
 
   const headers = {
     apikey: SUPABASE_ANON_KEY,
-    Authorization: `Bearer ${token}`,
     'Content-Type': 'application/json',
   };
+  if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
   if (prefer) headers.Prefer = prefer;
 
   let res;
