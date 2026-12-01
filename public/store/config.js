@@ -20,11 +20,14 @@ try {
   /* localStorage indisponível ou JSON inválido */
 }
 
-// Preencha com a URL e a publishable/anon key do SEU projeto Supabase.
-// A publishable key é pública por design.
-// Use `??` para que um override explícito com string vazia force o modo demo.
-export const SUPABASE_URL = runtime.url ?? '';
-export const SUPABASE_ANON_KEY = runtime.key ?? '';
+// === CONFIGURAÇÃO REAL DO SUPABASE ===
+// Estes valores são lidos do config.js no build estático.
+// A anon key (publishable key) é pública por design — o navegador usa ela para
+// todas as requisições REST/RPC ao Supabase. A segurança fica nas políticas RLS.
+// === FIM DA CONFIGURAÇÃO REAL DO SUPABASE ===
+
+export const SUPABASE_URL = 'https://cioenxvjlqfmmuyzglk.supabase.co';
+export const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNpb2VueHZqeWxxZm1tdXl6Z2xrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNDM4NzgsImV4cCI6MjExMTcxOTg3OH0.JfcmD_UXz0DcEXEb7aJ7GVKAkNQOL7pn6Hr1e91U5c8';
 
 export const STORE = {
   name: 'KAMILLA',
