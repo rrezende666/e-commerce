@@ -1,0 +1,37 @@
+{
+  "name": "kamilla-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KAMILLA - loja de celulares em português do Brasil. SPA estática na Vercel + Supabase (catálogo, variações, estoque, carrinho, checkout, painel admin e editor de conteúdo), sem dependências npm. Inclui app Node/SQLite legado para uso local.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "build": "node scripts/build-vercel.js",
+    "seed": "node scripts/seed.js",
+    "reset": "node scripts/reset.js",
+    "test": "node scripts/test.js",
+    "serve:static": "node scripts/serve-static.js",
+    "package:static": "node scripts/package-static.js",
+    "images:static": "node scripts/generate-static-images.js",
+    "supabase:seed": "node scripts/generate-supabase-seed.js",
+    "demo:data": "node scripts/generate-demo-data.js",
+    "mock:supabase": "node scripts/mock-supabase.js",
+    "test:api": "node scripts/test-api.js",
+    "test:smoke": "node scripts/smoke-static.js --demo",
+    "test:smoke:live": "node scripts/smoke-static.js --live",
+    "test:smoke:real": "node scripts/smoke-static.js --real"
+  },
+  "keywords": [
+    "ecommerce",
+    "supabase",
+    "github-pages",
+    "store",
+    "node",
+    "sqlite"
+  ],
+  "license": "MIT"
+}

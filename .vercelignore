@@ -1,0 +1,9 @@
+# A Vercel precisa do scripts/build-vercel.js para gerar dist/vercel.
+# Estes arquivos não entram no upload/deploy.
+data/
+dist/
+node_modules/
+.git/
+.env
+.env.*
+!.env.example

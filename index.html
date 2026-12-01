@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KAMILLA · Smartphones & Tecnologia</title>
+  <meta name="description" content="KAMILLA — celulares das melhores marcas com 12x sem juros, frete grátis acima de R$ 299, Pix com 5% OFF e garantia de 12 meses.">
+  <meta name="theme-color" content="#0a0b16">
+  <link rel="icon" href="./public/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./public/styles.css">
+  <link rel="stylesheet" href="./public/store/store.css">
+  <script>
+    document.documentElement.classList.add('js');
+    window.KAMILLA_READY = false;
+    setTimeout(function () {
+      if (!window.KAMILLA_READY) {
+        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
+      }
+    }, 3000);
+    setTimeout(function () {
+      var app = document.getElementById('app');
+      if (!window.KAMILLA_READY && app && app.querySelector('.loading-state')) {
+        app.innerHTML = '<div class="container section"><div class="empty-state">' +
+          '<span class="empty-icon">📡</span><h2>Não foi possível carregar a loja</h2>' +
+          '<p class="muted">Confira sua conexão e recarregue a página.</p>' +
+          '<button class="btn btn-primary" onclick="location.reload()">Recarregar</button></div></div>';
+      }
+    }, 9000);
+  </script>
+</head>
+<body data-currency="BRL" data-locale="pt-BR">
+  <div class="announce">
+    <div class="announce-track" id="announce-track">
+      <span>🚚 Frete grátis acima de R$ 299</span><span>💳 Até 12x sem juros</span><span>🔒 Compra 100% segura</span><span>↩️ Troca em até 7 dias</span><span>⚡ Envio em até 24h</span>
+      <span>🚚 Frete grátis acima de R$ 299</span><span>💳 Até 12x sem juros</span><span>🔒 Compra 100% segura</span><span>↩️ Troca em até 7 dias</span><span>⚡ Envio em até 24h</span>
+    </div>
+  </div>
+
+  <div class="demo-banner" id="demo-banner" hidden>
+    🧪 <strong>Modo demonstração:</strong> configure o Supabase em <code>public/store/config.js</code> para ativar checkout, pedidos e painel admin.
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <a class="brand" href="#/" aria-label="KAMILLA — página inicial">
+        <svg class="brand-mark" viewBox="0 0 48 48" width="42" height="42" aria-hidden="true">
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#8b5cf6"/>
+              <stop offset="52%" stop-color="#6366f1"/>
+              <stop offset="100%" stop-color="#22d3ee"/>
+            </linearGradient>
+          </defs>
+          <rect width="48" height="48" rx="14" fill="url(#brandGrad)"/>
+          <path d="M16 13v22M16 24l9-11M16 24l10 11" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="35" cy="14" r="2.6" fill="#fff" fill-opacity="0.9"/>
+        </svg>
+        <span class="brand-word"><span data-brand-name>KAMILLA</span><small data-brand-tagline>tech store</small></span>
+      </a>
+
+      <nav class="main-nav">
+        <a href="#/" class="nav-link" data-nav="home">Início</a>
+        <a href="#/loja" class="nav-link" data-nav="loja">Celulares</a>
+        <a href="#/loja?categoria=Apple" class="nav-link">Apple</a>
+        <a href="#/loja?categoria=Samsung" class="nav-link">Samsung</a>
+        <a href="#/loja?categoria=Xiaomi" class="nav-link">Xiaomi</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#/loja" class="icon-btn" aria-label="Buscar celulares">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        </a>
+        <a href="#/carrinho" class="icon-btn cart-btn" aria-label="Abrir sacola">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1.2 12.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+          <span class="cart-count" id="cart-count">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="app">
+    <div class="container section">
+      <div class="loading-state">
+        <span class="spinner spinner-lg"></span>
+        <p>Carregando a loja…</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-intro">
+        <a class="footer-brand" href="#/">
+          <svg class="brand-mark" viewBox="0 0 48 48" width="42" height="42" aria-hidden="true">
+            <defs>
+              <linearGradient id="brandGradFooter" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#8b5cf6"/>
+                <stop offset="52%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#22d3ee"/>
+              </linearGradient>
+            </defs>
+            <rect width="48" height="48" rx="14" fill="url(#brandGradFooter)"/>
+            <path d="M16 13v22M16 24l9-11M16 24l10 11" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="35" cy="14" r="2.6" fill="#fff" fill-opacity="0.9"/>
+          </svg>
+          <span><span data-brand-name>KAMILLA</span><small data-brand-tagline>tech store</small></span>
+        </a>
+        <p class="muted" id="footer-about">Smartphones das melhores marcas, com preço justo, parcelamento sem juros e atendimento de verdade. A KAMILLA leva tecnologia até você.</p>
+        <div class="pay-badges"><span>Visa</span><span>Master</span><span>Elo</span><span>Pix</span><span>Boleto</span></div>
+      </div>
+      <div>
+        <h4>Comprar</h4>
+        <a href="#/loja">Todos os celulares</a>
+        <a href="#/loja?categoria=Apple">Apple</a>
+        <a href="#/loja?categoria=Samsung">Samsung</a>
+        <a href="#/loja?categoria=Motorola">Motorola</a>
+        <a href="#/loja?categoria=Xiaomi">Xiaomi</a>
+        <a href="#/loja?categoria=Realme">Realme</a>
+      </div>
+      <div>
+        <h4>Ajuda</h4>
+        <a href="#/loja">Central de ajuda</a>
+        <a href="#/loja">Trocas e devoluções</a>
+        <a href="#/loja">Garantia de 12 meses</a>
+        <a href="#/carrinho">Minha sacola</a>
+      </div>
+      <div>
+        <h4>Fique por dentro</h4>
+        <p class="muted small">Ofertas exclusivas e lançamentos no seu e-mail.</p>
+        <form class="newsletter" onsubmit="return false;">
+          <input type="email" placeholder="Seu melhor e-mail" aria-label="E-mail">
+          <button type="submit">Quero ofertas</button>
+        </form>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="footer-year">2026</span> KAMILLA. Todos os direitos reservados.</span>
+      <span>Pagamento seguro · Pix · Cartão · <a href="#/admin" style="display:inline;padding:0;color:#a5b4fc">Painel admin</a></span>
+    </div>
+  </footer>
+
+  <div class="help-bubble">
+    <div class="help-panel" id="help-panel">
+      <strong>Precisa de ajuda? 💬</strong>
+      <p id="help-support">Atendimento de segunda a sexta, das 9h às 18h.</p>
+      <a href="mailto:contato@kamilla.com.br" id="help-email">contato@kamilla.com.br</a>
+    </div>
+    <button class="help-btn" id="help-toggle" aria-label="Abrir atendimento" aria-expanded="false">💬</button>
+  </div>
+
+  <div id="toast-root"></div>
+  <noscript>
+    <div class="container section">
+      <div class="empty-state">
+        <h2>JavaScript é necessário</h2>
+        <p class="muted">Ative o JavaScript no navegador para usar a loja da KAMILLA.</p>
+      </div>
+    </div>
+  </noscript>
+
+  <script type="module" src="./public/store/app.js"></script>
+</body>
+</html>
