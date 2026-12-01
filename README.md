@@ -105,6 +105,9 @@ O mock responde em `http://localhost:54321` e aceita:
 ```
 admin: zmove.digital@gmail.com
 senha: admin123
+
+conta demo: demo@kamilla.com.br
+senha: KamillaDemo2026!
 ```
 
 Aponte o navegador para ele:

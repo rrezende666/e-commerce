@@ -288,12 +288,9 @@ try {
     console.log('\n[admin]');
     await go('#/admin', "!!document.querySelector('#login-form')");
     check('tela de login do admin', await evaluate("!!document.querySelector('#login-form')"));
-    await evaluate(`(() => {
-      const form = document.getElementById('login-form');
-      form.querySelector('[name=email]').value = 'zmove.digital@gmail.com';
-      form.querySelector('[name=password]').value = 'admin123';
-      form.requestSubmit();
-    })()`);
+    check('cartão da conta demo visível', await evaluate("!!document.querySelector('[data-fill-demo]')"));
+    await evaluate("document.querySelector('[data-fill-demo]').click()");
+    await evaluate("document.getElementById('login-form').requestSubmit()");
     await waitFor("!!document.querySelector('.admin-shell')", 'dashboard do admin');
     check('dashboard com estatísticas', (await evaluate("document.querySelectorAll('.stat-card').length")) === 4);
     check('pedido no faturamento/lista', await evaluate(`document.body.innerText.includes(${JSON.stringify(orderNumber)})`));

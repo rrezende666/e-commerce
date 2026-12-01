@@ -7,6 +7,9 @@
 // Credenciais do admin fake:
 //   e-mail: zmove.digital@gmail.com
 //   senha:  admin123
+// Conta demo (mesmas permissões):
+//   e-mail: demo@kamilla.com.br
+//   senha:  KamillaDemo2026!
 //
 // Depois aponte public/store/config.js para http://localhost:54321 com a
 // chave "mock-anon-key" (ou use um arquivo de configuração temporário).
@@ -16,10 +19,13 @@ import { DEMO_PRODUCTS } from '../public/store/demo-data.js';
 const PORT = Number(process.env.MOCK_PORT) || 54321;
 const ADMIN_EMAIL = 'zmove.digital@gmail.com';
 const ADMIN_PASSWORD = 'admin123';
+const DEMO_EMAIL = 'demo@kamilla.com.br';
+const DEMO_PASSWORD = 'KamillaDemo2026!';
 const ADMIN_TOKEN = 'mock-admin-token';
 const CUSTOMER_EMAIL = 'cliente@teste.com';
 const CUSTOMER_PASSWORD = 'cliente123';
 const CUSTOMER_TOKEN = 'mock-customer-token';
+const isAdminEmail = (email) => email === ADMIN_EMAIL || email === DEMO_EMAIL;
 
 const clone = (value) => JSON.parse(JSON.stringify(value));
 const products = clone(DEMO_PRODUCTS).map((product) => ({
@@ -84,12 +90,12 @@ function minimalProduct(product) {
 
 function authResponse(user) {
   return {
-    access_token: user === ADMIN_EMAIL ? ADMIN_TOKEN : CUSTOMER_TOKEN,
+    access_token: isAdminEmail(user) ? ADMIN_TOKEN : CUSTOMER_TOKEN,
     token_type: 'bearer',
     expires_in: 3600,
     refresh_token: 'mock-refresh-token',
     user: {
-      id: user === ADMIN_EMAIL ? 'mock-admin-id' : 'mock-customer-id',
+      id: isAdminEmail(user) ? 'mock-admin-id' : 'mock-customer-id',
       email: user,
       aud: 'authenticated',
       role: 'authenticated',
@@ -282,8 +288,11 @@ createServer(async (req, res) => {
       if (url.searchParams.get('grant_type') === 'refresh_token') {
         return send(res, 200, authResponse(ADMIN_EMAIL));
       }
-      if (input.email === ADMIN_EMAIL && input.password === ADMIN_PASSWORD) {
-        return send(res, 200, authResponse(ADMIN_EMAIL));
+      if (
+        (input.email === ADMIN_EMAIL && input.password === ADMIN_PASSWORD) ||
+        (input.email === DEMO_EMAIL && input.password === DEMO_PASSWORD)
+      ) {
+        return send(res, 200, authResponse(input.email));
       }
       if (input.email === CUSTOMER_EMAIL && input.password === CUSTOMER_PASSWORD) {
         return send(res, 200, authResponse(CUSTOMER_EMAIL));
