@@ -7,7 +7,7 @@ A loja publicada roda como **SPA estática na Vercel** e conversa direto com o
 **Supabase** (PostgreSQL + Auth + RLS). Não há servidor Node em produção e **não há nenhuma
 dependência npm**.
 
-- **Repositório:** <https://github.com/zmove-digital/e-commerce>
+- **Repositório:** <https://github.com/rrezende666/e-commerce>
 - **Loja (Vercel):** <https://kamilla-alpha.vercel.app>
 - **Admin:** <https://kamilla-alpha.vercel.app/#/admin>
 - **Apresentação:** [`apresentacao.html`](apresentacao.html)
@@ -289,7 +289,7 @@ Supabase.
 
 ### Primeira publicação
 
-1. Suba o código para <https://github.com/zmove-digital/e-commerce>.
+1. Suba o código para <https://github.com/rrezende666/e-commerce>.
 2. Em <https://vercel.com>, clique em **Add New → Project** e importe o repositório.
 3. Em **Framework Preset**, escolha **Other**. O build e o output já vêm do `vercel.json`:
    - **Build Command:** `node scripts/build-vercel.js`
