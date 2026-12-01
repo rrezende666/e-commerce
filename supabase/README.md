@@ -27,6 +27,10 @@ Este guia conecta a loja estática (publicada na Vercel) ao Supabase. Você prec
 
 ## 2. Rodar o schema
 
+> **Atalho:** o arquivo [`setup.sql`](./setup.sql) já contém o schema **e** o catálogo inicial
+> (seções 2 e 3) em um único script. Se preferir fazer tudo de uma vez, cole só ele no SQL Editor,
+> rode e pule para a seção 4. Os passos abaixo continuam válidos para rodar por partes.
+
 1. No menu do projeto, abra **SQL Editor**.
 2. Clique em **New query**.
 3. Abra o arquivo [`schema.sql`](./schema.sql) deste repositório, copie **todo** o conteúdo e cole

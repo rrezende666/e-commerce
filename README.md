@@ -130,7 +130,8 @@ Recarregue a página. Depois, remova o override para voltar ao Supabase real.
 O guia detalhado está em **[`supabase/README.md`](supabase/README.md)**. Resumo:
 
 1. Crie um projeto em <https://supabase.com> na região **South America (São Paulo)**.
-2. No **SQL Editor**, rode `supabase/schema.sql` e depois `supabase/seed.sql`. O `schema.sql`
+2. No **SQL Editor**, rode o arquivo **`supabase/setup.sql`** (schema + catálogo de uma vez). Se
+   preferir separar, rode `supabase/schema.sql` e depois `supabase/seed.sql`. O `schema.sql`
    cria as tabelas, as políticas RLS, as RPCs e a tabela `site_settings`, além de registrar os
    e-mails `zmove.digital@gmail.com` e `demo@kamilla.com.br` como administradores.
 3. Em **Authentication → Providers → Email**, desative **“Allow new users to sign up”**.
@@ -261,6 +262,7 @@ kamilla/
 │       ├── store.css           # estilos específicos da SPA
 │       └── demo-data.js        # catálogo local (modo demonstração)
 ├── supabase/
+│   ├── setup.sql               # schema + catálogo em um único script
 │   ├── schema.sql              # tabelas, RLS, RPCs e grants
 │   ├── seed.sql                # catálogo inicial (10 produtos / 66 variações)
 │   └── README.md               # guia de configuração do projeto
